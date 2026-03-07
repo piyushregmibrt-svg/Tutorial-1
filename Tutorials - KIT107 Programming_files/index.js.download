@@ -1,0 +1,37 @@
+
+/**
+ * Javascript Management
+ * Inserts Grade Book Message Div into Students Grade page
+ * Includes link to Additional Information page on Grades data
+ **/
+
+const msg_source_path_prod = "https://mylo.utas.edu.au/d2l/le/content/6607/viewContent/4950154/View";
+
+if (new URL(window.location.href).pathname  == '/d2l/lms/grades/my_grades/main.d2l') {
+// window.alert("URL match");
+ window.onload(GradesMsg());
+}
+
+
+function GradesMsg() 
+{
+// Get the div element where  content to be placed after
+var targetDiv = document.getElementById("d_content_r_c1");
+
+
+// Create a new HTML element for content
+const GradeMsgDiv = document.createElement("Div");
+GradeMsgDiv.id = "GradeDiv";
+GradeMsgDiv.style.Margin = "15px,20px";
+GradeMsgDiv.style.height = "auto";
+GradeMsgDiv.style.border = "3px solid #017d79";
+
+
+
+GradeMsgDiv.innerHTML ='<div style="padding:10px 10px;"><div style="float:left;width: 100px;height: 100px;padding:10px 10px;"><img src="/shared/JS-Files-A-D/images/exclamation-icon.png" alt="info" title="info" ></div>'
+GradeMsgDiv.innerHTML +='<div><p>How grades appear varies in each MyLO unit. Please note that the grades displayed will not be enough information for you to calculate your final result for the unit accurately</p>'
+GradeMsgDiv.innerHTML +='<p><a href="'+ msg_source_path_prod +'" target="_blank">Read Why</a></div></div>'
+targetDiv.appendChild(GradeMsgDiv);
+
+targetDiv.parentNode.insertBefore(GradeMsgDiv,targetDiv); 
+}

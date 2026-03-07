@@ -1,0 +1,15 @@
+
+const source_path = "/shared/JS-Files-A-D/index.js";
+
+if (!document.querySelector(`script[src*="${source_path}" i]`)) {
+    const tag = document.createElement("script");
+tag.type = "module";
+tag.src = source_path;
+document.head.append(tag);
+}
+
+
+/**
+ * Once this script runs, and the above script tag has been added to the page, there is nothing left for this entry point.
+ * All further logic should now take place within your external javascript content.
+ */

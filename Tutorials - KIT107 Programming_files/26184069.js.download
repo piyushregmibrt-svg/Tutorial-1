@@ -1,0 +1,7 @@
+(function () {
+  if (window.top === window && window.location.pathname.endsWith("d2l/home")) {
+    const tag = document.createElement("script");
+    tag.src = "/content/js-modules/language-rephrase/main.js";
+    document.head.append(tag);
+  }
+})();
